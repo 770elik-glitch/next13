@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>NEXT13 · כניסת שליח</title>
+<link rel="icon" href="/favicon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:linear-gradient(160deg,#001C5E,#003393 60%,#005CD5) fixed;color:#001C5E;padding:18px}
+.wrap{max-width:560px;margin:0 auto}
+.top{text-align:center;color:#fff;margin:6px 0 18px}
+.top img{width:84px;height:84px;border-radius:50%;background:#fff}
+.top h1{margin:8px 0 2px;font-size:26px}
+.top p{margin:0;color:#E3EFFC}
+.card{background:#fff;border-radius:20px;padding:18px;margin-bottom:14px}
+.card h2{margin:0 0 12px;font-size:20px;color:#003393}
+label{display:block;font-weight:700;font-size:15px;margin:10px 0 4px}
+input{width:100%;font-size:18px;padding:12px;border-radius:12px;border:2px solid #cfe0f7;color:#001C5E}
+input:focus{outline:none;border-color:#005CD5}
+button{width:100%;font-size:18px;font-weight:700;padding:13px;border:0;border-radius:12px;background:#FECF57;color:#001C5E;cursor:pointer;margin-top:12px}
+button.blue{background:#005CD5;color:#fff}
+button.line{background:#fff;border:2px solid #005CD5;color:#005CD5}
+.row{display:flex;gap:8px}.row button{flex:1}
+.msg{min-height:22px;margin-top:10px;font-weight:700;color:#C0392B}.msg.ok{color:#1E8449}
+.item{border-top:1px solid #e3effc;padding:12px 0}
+.item b{font-size:17px}
+.code{display:flex;gap:8px;align-items:center;margin-top:6px}
+.code span{flex:1;background:#E3EFFC;border-radius:10px;padding:8px 10px;font-weight:700;font-size:17px;direction:rtl}
+.code button,.item .row button{margin:0;padding:8px 12px;font-size:15px;width:auto}
+.muted{color:#5a6f99;font-size:14px}
+.off{opacity:.5}
+.gold{background:#FECF57;border-radius:14px;padding:12px 14px;font-size:15px}
+textarea{width:100%;min-height:190px;font-family:inherit;font-size:15px;line-height:1.5;padding:10px;border-radius:12px;border:2px solid #cfe0f7;margin-top:10px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><img src="/favicon.png" alt="NEXT13"><h1>NEXT13</h1><p id="hello">כניסת שליח</p></div>
+
+<!-- כניסה -->
+<div class="card" id="vLogin">
+<h2>כניסה</h2>
+<form id="fLogin">
+<label for="lu">שם משתמש</label><input id="lu" autocomplete="username" required>
+<label for="lp">סיסמה</label><input id="lp" type="password" autocomplete="current-password" required>
+<button>כניסה</button>
+</form>
+<div class="msg" id="mLogin"></div>
+</div>
+
+<!-- לוח השליח -->
+<div id="vShliach" hidden>
+<div class="card">
+<h2>הוספת תלמיד</h2>
+<form id="fAdd">
+<label for="sn">שם פרטי ושם משפחה של התלמיד</label><input id="sn" autocomplete="off" required>
+<button class="blue">הוסף תלמיד</button>
+</form>
+<div class="msg" id="mAdd"></div>
+<p class="muted">הקוד של התלמיד הוא השם שלו בלי רווח. התלמידים נכנסים בכתובת: <b>next13.co.il/game</b></p>
+</div>
+<div class="card"><h2>התלמידים שלי <span class="muted" id="cnt"></span></h2><div id="list"></div></div>
+<div class="card"><h2>קוד מנהל</h2>
+<div class="gold">הקוד הזה פותח את כל 13 התחנות. למקרה חירום, או כדי להראות משחק בשיעור. לא למסור לתלמידים.</div>
+<div class="code"><span id="adm"></span><button class="line" data-copy="adm">העתק</button></div>
+</div>
+<button class="line" id="out1" style="background:transparent;color:#fff;border-color:#fff">יציאה</button>
+</div>
+
+<!-- הלוח של אלישע -->
+<div id="vAdmin" hidden>
+<div class="card">
+<h2>שליח חדש</h2>
+<form id="fNew">
+<label for="nf">שם מלא של השליח</label><input id="nf" required autocomplete="off">
+<label for="np">בית חב"ד / עיר</label><input id="np" autocomplete="off">
+<label for="nu">שם משתמש (באנגלית)</label><input id="nu" required autocomplete="off" dir="ltr">
+<label for="nw">סיסמה</label><input id="nw" required autocomplete="off" dir="ltr">
+<label for="na">קוד מנהל</label><input id="na" required autocomplete="off">
+<button class="blue">פתח גישה לשליח</button>
+</form>
+<div class="msg" id="mNew"></div>
+<div id="welcome" hidden>
+<p class="muted">ההודעה לשליח. מעתיקים ושולחים לו בוואטסאפ:</p>
+<textarea id="wtext" readonly></textarea>
+<button data-copy="wtext">העתק הודעה</button>
+</div>
+</div>
+<div class="card"><h2>השלוחים <span class="muted" id="cnt2"></span></h2><div id="list2"></div></div>
+<button class="line" id="out2" style="background:transparent;color:#fff;border-color:#fff">יציאה</button>
+</div>
+</div>
+
+<script src="api.js?v=20261225"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let T=null;try{T=localStorage.getItem("next13-panel")}catch(e){}
+async function api(p,b){
+  try{
+    const r=await fetch(NEXT13_API+p,{method:"POST",headers:{"Content-Type":"application/json",...(T?{Authorization:"Bearer "+T}:{})},body:JSON.stringify(b||{})});
+    const d=await r.json();
+    if(r.status===401){logout(d.error);}
+    return d;
+  }catch(e){return{ok:false,error:"אין חיבור לאינטרנט. נסה שוב."}}
+}
+function show(v){for(const x of["vLogin","vShliach","vAdmin"])$(x).hidden=x!==v}
+function logout(m){T=null;try{localStorage.removeItem("next13-panel");localStorage.removeItem("next13-panel-role")}catch(e){}$("hello").textContent="כניסת שליח";show("vLogin");if(m)$("mLogin").textContent=m}
+async function copy(t,btn){try{await navigator.clipboard.writeText(t);const o=btn.textContent;btn.textContent="הועתק ✓";setTimeout(()=>btn.textContent=o,1500)}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(!b)return;const el=$(b.dataset.copy);copy(el.value??el.textContent,b)});
+
+$("fLogin").onsubmit=async e=>{
+  e.preventDefault();$("mLogin").textContent="";
+  const d=await api("/login",{user:$("lu").value,pass:$("lp").value});
+  if(!d.ok){$("mLogin").textContent=d.error;return}
+  T=d.token;try{localStorage.setItem("next13-panel",T);localStorage.setItem("next13-panel-role",d.role)}catch(e){}
+  start(d.role);
+};
+
+/* ---------- שליח ---------- */
+async function loadShliach(){
+  const d=await api("/me");if(!d.ok)return;
+  $("hello").textContent="שלום, הרב "+d.me.fullname;
+  $("adm").textContent=d.me.admin_code;
+  $("cnt").textContent="("+d.students.length+")";
+  $("list").innerHTML=d.students.length?d.students.map(s=>`<div class="item"><b>${esc(s.name)}</b>
+<div class="code"><span id="c_${esc(s.hash)}">${esc(s.code||"")}</span><button class="line" data-copy="c_${esc(s.hash)}">העתק</button><button class="line" data-del="${esc(s.hash)}" data-name="${esc(s.name)}">מחק</button></div></div>`).join(""):'<p class="muted">עדיין אין תלמידים.</p>';
+}
+$("fAdd").onsubmit=async e=>{
+  e.preventDefault();const m=$("mAdd");m.className="msg";m.textContent="";
+  const d=await api("/students/add",{name:$("sn").value});
+  if(!d.ok){m.textContent=d.error;$("sn").select();return}
+  m.className="msg ok";m.textContent="נוסף. הקוד: "+d.code;$("sn").value="";loadShliach();
+};
+$("list").addEventListener("click",async e=>{
+  const b=e.target.closest("[data-del]");if(!b)return;
+  if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="בטוח?";setTimeout(()=>{b.dataset.sure="";b.textContent="מחק"},3000);return}
+  await api("/students/delete",{hash:b.dataset.del});loadShliach();
+});
+
+/* ---------- אלישע ---------- */
+const rnd=()=>String(Math.floor(1000+Math.random()*9000));
+$("nf").addEventListener("input",()=>{if(!$("na").dataset.touched)$("na").value=$("nf").value.trim()?$("nf").value.trim()+" "+($("na").dataset.n||($("na").dataset.n=rnd())):""});
+$("na").addEventListener("input",()=>$("na").dataset.touched="1");
+function newPass(){$("nw").value=rnd()+rnd().slice(0,2)}
+async function loadAdmin(){
+  $("hello").textContent="הלוח של הרב אלישע";
+  const d=await api("/admin/list");if(!d.ok)return;
+  $("cnt2").textContent="("+d.shluchim.length+")";
+  $("list2").innerHTML=d.shluchim.length?d.shluchim.map(s=>`<div class="item ${s.active?"":"off"}"><b>${esc(s.fullname)}</b> <span class="muted">${esc(s.place||"")}</span>
+<div class="muted">משתמש: ${esc(s.user)} · תלמידים: ${s.students} · קוד מנהל: ${esc(s.admin_code)}</div>
+<div class="row"><button class="line" data-tog="${s.id}">${s.active?"כבה גישה":"הפעל גישה"}</button></div></div>`).join(""):'<p class="muted">עדיין אין שלוחים.</p>';
+}
+$("list2").addEventListener("click",async e=>{const b=e.target.closest("[data-tog]");if(!b)return;await api("/admin/toggle",{id:+b.dataset.tog});loadAdmin()});
+$("fNew").onsubmit=async e=>{
+  e.preventDefault();const m=$("mNew");m.className="msg";m.textContent="";
+  const v={fullname:$("nf").value,place:$("np").value,user:$("nu").value,pass:$("nw").value,admin_code:$("na").value};
+  const d=await api("/admin/add",v);
+  if(!d.ok){m.textContent=d.error;return}
+  m.className="msg ok";m.textContent="הגישה נפתחה ✓";
+  $("wtext").value=`שלום הרב ${v.fullname.trim()},
+ברוך הבא ל־NEXT13!
+
+לוח הניהול שלך (להוספת תלמידים):
+next13.co.il/game/shliach.html
+שם משתמש: ${v.user.trim().toLowerCase()}
+סיסמה: ${v.pass}
+
+התלמידים נכנסים למשחקים כאן:
+next13.co.il/game
+הקוד של כל תלמיד הוא השם שלו בלי רווח, כמו שהוספת אותו בלוח.
+
+קוד מנהל (פותח את כל התחנות, לא למסור לתלמידים):
+${v.admin_code.replace(/[\s\-'"׳״]/g,"")}
+
+בהצלחה רבה!
+הרב אלישע קצבי`;
+  $("welcome").hidden=false;
+  $("fNew").reset();delete $("na").dataset.touched;delete $("na").dataset.n;newPass();loadAdmin();
+};
+
+function start(role){if(role==="admin"){show("vAdmin");newPass();loadAdmin()}else{show("vShliach");loadShliach()}}
+$("out1").onclick=$("out2").onclick=()=>logout();
+let R=null;try{R=localStorage.getItem("next13-panel-role")}catch(e){}
+if(T&&R)start(R);else show("vLogin");
+}
+</script>
+</body>
+</html>
