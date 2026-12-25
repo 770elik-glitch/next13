@@ -686,7 +686,7 @@ document.getElementById("codeForm").addEventListener("submit",e=>{
   const w=inp.value.trim().replace(/["'״׳]/g,"");
   const hit=Object.entries(CODES).find(([k,v])=>v===w&&(modalFor===null||+k===modalFor));
   if(!w){err.textContent="צריך להקליד מילה.";return;}
-  if(w==="איפוס"){state={open:[],done:[],v:2};save();try{BEST_KEYS.forEach(k=>localStorage.removeItem(`next13-${k}-best`));localStorage.removeItem("next13-name");}catch(e){}modal.hidden=true;toast("ההתקדמות אופסה");home();return;}
+  if(w==="איפוס"){state={open:[],done:[],v:3};save();try{BEST_KEYS.forEach(k=>localStorage.removeItem(`next13-${k}-best`));localStorage.removeItem("next13-name");}catch(e){}modal.hidden=true;toast("ההתקדמות אופסה");home();return;}
   if(w==="מנהל"){for(let k=1;k<=13;k++)if(!isOpen(k))state.open.push(k);state.open.sort((a,b)=>a-b);state.admin=true;save();modal.hidden=true;toast("מצב מנהל: כל התחנות וכל השלבים פתוחים");home();return;}
   if(!hit){err.textContent="המילה לא נכונה. בדוק מה קיבלת בסוף המפגש.";return;}
   const n=+hit[0];
