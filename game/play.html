@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta name="robots" content="noindex,nofollow"><script src="codes.js?v=20261225"></script><script>(function(){var a,C=window.NEXT13_CODES||[],A=window.NEXT13_ADMIN;try{a=localStorage.getItem("next13-access")}catch(e){}
+<!doctype html><html><head><meta name="robots" content="noindex,nofollow"><script src="codes.js?v=20261225"></script><script>(function(){var DEMO=/[?&]demo\b/.test(location.search);window.NEXT13_DEMO=DEMO;if(DEMO)return;var a,C=window.NEXT13_CODES||[],A=window.NEXT13_ADMIN;try{a=localStorage.getItem("next13-access")}catch(e){}
 var SV=null,SA=null;try{SV=localStorage.getItem("next13-srv");SA=localStorage.getItem("next13-srv-admin")}catch(e){}var ADM=a===A||(a&&SA===a);
 if(!(C.indexOf(a)>=0||a===A||a==="guest"||(a&&SV===a))){location.replace("./");return}
 window.NEXT13_GUEST=a==="guest";try{var pn=localStorage.getItem("next13-player");if(pn){localStorage.setItem("next13-name",pn);document.write("<style>.st-name{display:none!important}</style>")}}catch(e){}
@@ -701,7 +701,7 @@ function station(n){
   if(runner){runner.destroy();runner=null;}
   const s=STATIONS[n];
   app.innerHTML=`
-   <div class="top"><button class="back" id="back">→ למפה</button><span class="tag">תחנה ${n}</span></div>
+   <div class="top"><button class="back" id="back"${window.NEXT13_DEMO?" hidden":""}>→ למפה</button><span class="tag">${window.NEXT13_DEMO?"משחק דמו · ":""}תחנה ${n}</span></div>
    <h1 class="st-title">${esc(NAMES[n-1])}</h1>
    <section class="part"><div class="part-h"><span class="num">1</span><h3>המשפט המפתח</h3></div>
      <p class="key">${esc(s.key)}</p></section>
@@ -719,10 +719,10 @@ function station(n){
   runner=(s.game==="sling"?createSling:s.game==="stack"?createStack:s.game==="modeh"?createModeh:s.game==="sneak"?createSneak:s.game==="tef"?createTef:s.game==="shab"?createShab:s.game==="ninja"?createNinja:s.game==="snake"?createSnake:s.game==="light"?createLight:s.game==="climb"?createClimb:s.game==="dodge"?createDodge:s.game==="miner"?createMiner:createRunner)(document.getElementById("rg"),()=>{
     if(!isDone(n)){state.done.push(n);save();toast("כל הכבוד! קיבלת כוכב זהב ★ על המפה");}
   });
-  if((isDone(n)||state.admin)&&runner&&runner.stages&&runner.play){
+  if((isDone(n)||state.admin||window.NEXT13_DEMO)&&runner&&runner.stages&&runner.play){
     const inEl=document.querySelector('#rg [data-r="intro"] .in'),go=inEl&&inEl.querySelector('[data-r="start"]');
-    if(go){const d=document.createElement("div");d.className="stg-pick";d.innerHTML=`<b>🎯 בחר שלב:</b>`+runner.stages.map((t,i)=>`<button data-i="${i}"><i>${i+1}</i>${esc(t)}</button>`).join("");
-      go.parentNode.insertBefore(d,go);
+    if(go){const d=document.createElement("div");d.className="stg-pick";const DM=window.NEXT13_DEMO,ord=runner.stages.map((t,i)=>i);if(DM)ord.unshift(ord.pop());d.innerHTML=`<b>🎯 בחר שלב:</b>`+ord.map((i,k)=>`<button data-i="${i}"><i>${(DM?k:i)+1}</i>${esc(runner.stages[i])}</button>`).join("");
+      go.parentNode.insertBefore(d,go);if(DM){go.hidden=true;const ul=inEl.querySelector("ul");if(ul)ul.hidden=true;}
       d.querySelectorAll("button").forEach(b=>b.onclick=()=>{runner.play(+b.dataset.i);setTimeout(()=>{fitGame();app.querySelector(".game-part").scrollIntoView({block:"start",behavior:"smooth"});},30);});}
   }
   window.scrollTo(0,0);
@@ -4917,7 +4917,7 @@ function createMiner(root,onFinish){
   return{stages:MN_STAGES.map(s=>s.name),play:i=>start(i),destroy(){alive=false;cancelAnimationFrame(raf);ro.disconnect();timers.forEach(clearTimeout);AU.stopMusic();}};
 }
 
-home();
+if(window.NEXT13_DEMO){state={open:[6],done:[],v:99};save=function(){};station(6);}else home();
 </script>
 
 <style>#gx{position:fixed;inset:0;z-index:99999;background:rgba(0,28,94,.94);display:flex;align-items:center;justify-content:center;padding:20px;direction:rtl;font-family:system-ui,Arial,sans-serif}#gx[hidden]{display:none!important}#gx .b{max-width:380px;width:100%;text-align:center;color:#fff}#gx h2{font-size:28px;margin:0 0 10px;color:#FECF57}#gx p{font-size:18px;line-height:1.5;margin:0 0 22px;color:#E3EFFC}#gx a,#gx button{display:block;width:100%;padding:15px;border-radius:14px;font-size:19px;font-weight:700;text-decoration:none;border:0;cursor:pointer;margin-bottom:10px}#gx a{background:#25D366;color:#fff}#gx button{background:transparent;border:2px solid #E3EFFC;color:#fff}#gxt{position:fixed;top:10px;left:10px;z-index:99998;background:#FECF57;color:#001C5E;font:700 16px system-ui,Arial;padding:6px 12px;border-radius:20px}#gxt[hidden]{display:none}</style>
