@@ -50,7 +50,7 @@ h2{font-size:clamp(26px,4.4vw,40px);color:var(--navy);margin-bottom:12px}
 .gi b{flex:none;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#FFE08A,#F2B705);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:22px}
 /* peek */
 .peek{background:linear-gradient(180deg,#fff,var(--sky))}
-.pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin-top:32px}
+.pages{display:grid;align-items:end;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin-top:32px}
 .pg{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 18px 40px rgba(0,28,94,.18);background:#fff}
 .pg .tag{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;font-family:R;font-weight:800;font-size:15px;border-radius:999px;padding:5px 14px;white-space:nowrap}
 .note{margin-top:18px;color:#45557d;font-size:16px}
@@ -110,6 +110,7 @@ footer{background:#000c33;color:#9fb3dd;text-align:center;padding:26px 0;font-si
 .fb b{display:inline-flex;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#FFE08A,#F2B705);color:var(--navy);align-items:center;justify-content:center;font-size:22px;margin-bottom:10px}
 .fb h3{font-size:21px;color:var(--navy);margin-bottom:6px}.fb p{color:#45557d;font-size:17px;line-height:1.55}
 @media(max-width:760px){section{padding:22px 0}}
+.pgt h3{font-size:22px;color:var(--navy);text-align:center;margin:0 0 10px}@media(max-width:760px){.pgt h3{margin-top:10px}}
 </style>
 </head>
 <body>
@@ -146,7 +147,8 @@ footer{background:#000c33;color:#9fb3dd;text-align:center;padding:26px 0;font-si
    <div class="pg"><img src="media/map.jpg" alt="מפת המסע – 13 תחנות" ><span class="tag">מפת המסע</span></div>
    <div class="pg"><img src="media/peek1.jpg" alt="עמוד מפגש מהחוברת" ></div>
    <div class="pg"><img src="media/peek2.jpg" alt="עמוד מפגש תפילין" ></div>
-   <div class="pg"><img src="media/peek3.jpg" alt="דף תפילה ממותג" ></div>
+   <div class="pgt"><h3>דפי ברכות ממותגים</h3>
+   <div class="pg"><img src="media/peek3.jpg" alt="דף תפילה ממותג" ></div></div>
   </div>
   <div class="feat">
    <div class="fb"><b>✎</b><h3>מלמדים בסגנון שלך</h3><p>החוברת לנער כתובה בנקודות קצרות. מאחוריה עומד מדריך מלא למורה, עם כל הידע שצריך. בשיעור עצמו אתה לא צמוד לטקסט. אתה אומר את הדברים במילים שלך, ומוסיף מהידע ומהניסיון שלך.</p></div>
