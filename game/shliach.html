@@ -130,12 +130,20 @@ async function loadShliach(){
   $("list").innerHTML=d.students.length?d.students.map(s=>`<div class="item"><b>${esc(s.name)}</b>
 <div class="code"><span id="c_${esc(s.hash)}">${esc(s.code||"")}</span><button class="line" data-copy="c_${esc(s.hash)}">העתק</button><button class="line" data-del="${esc(s.hash)}" data-name="${esc(s.name)}">מחק</button></div></div>`).join(""):'<p class="muted">עדיין אין תלמידים.</p>';
 }
-$("fAdd").onsubmit=async e=>{
-  e.preventDefault();const m=$("mAdd");m.className="msg";m.textContent="";
-  const d=await api("/students/add",{name:$("sn").value});
-  if(!d.ok){m.textContent=d.error;$("sn").select();return}
-  m.className="msg ok";m.textContent="נוסף. הקוד: "+d.code;$("sn").value="";loadShliach();
-};
+async function addStudent(name){
+  const m=$("mAdd");m.className="msg";m.textContent="";
+  const d=await api("/students/add",{name});
+  if(d.ok){m.className="msg ok";m.textContent="נוסף. הקוד: "+d.code;$("sn").value="";loadShliach();return}
+  m.textContent=d.error;
+  if(!/תפוס/.test(d.error||""))return $("sn").select();
+  const base=name.trim().replace(/\s+/g," ").replace(/ ?\d+$/,"");
+  let free=null;
+  for(let n=1;n<=30&&!free;n++){const c=base+n,r=await api("/check",{code:c});if(r.error)return;if(!r.ok)free=c}
+  if(!free)return;
+  m.innerHTML=`השם הזה כבר תפוס. אפשר להוסיף אותו עם מספר, וזה יהיה הקוד של התלמיד:<button type="button" class="blue" id="useFree">הוסף: ${esc(free.replace(/[\s\-'"׳״]/g,""))}</button>`;
+  $("useFree").onclick=()=>{$("useFree").disabled=true;addStudent(free)};
+}
+$("fAdd").onsubmit=e=>{e.preventDefault();addStudent($("sn").value)};
 $("list").addEventListener("click",async e=>{
   const b=e.target.closest("[data-del]");if(!b)return;
   if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="בטוח?";setTimeout(()=>{b.dataset.sure="";b.textContent="מחק"},3000);return}
